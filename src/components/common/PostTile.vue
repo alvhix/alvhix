@@ -1,72 +1,51 @@
 <template>
-  <div class="slds-tile">
+  <div class="min-w-0">
     <h3
       v-if="title"
-      class="slds-tile__title slds-text-heading_medium slds-m-bottom_x-small slds-truncate"
+      class="truncate text-lg font-bold text-strong"
       :title="title"
     >
       {{ title }}
     </h3>
     <h4
       v-if="description"
-      class="slds-tile__title slds-text-title slds-m-bottom_medium slds-truncate"
+      class="mt-1 truncate font-sans text-sm text-subtle"
       :title="description"
     >
       {{ description }}
     </h4>
-    <div class="slds-tile__detail">
-      <dl
-        class="slds-list_horizontal slds-grid_vertical-align-center slds-wrap"
-      >
-        <template v-if="pubDate">
-          <dt
-            class="slds-item_label slds-text-color_weak slds-truncate"
-            title="Created"
+    <dl
+      class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-subtle"
+    >
+      <template v-if="pubDate">
+        <dt>Created:</dt>
+        <dd class="mr-2 text-text">
+          <time :datetime="pubDate.toISOString()">{{
+            formatDate(pubDate)
+          }}</time>
+        </dd>
+      </template>
+      <template v-if="updatedDate">
+        <dt>Updated:</dt>
+        <dd class="mr-2 text-text">
+          <time :datetime="updatedDate.toISOString()">{{
+            formatDate(updatedDate)
+          }}</time>
+        </dd>
+      </template>
+      <template v-if="tags">
+        <dt class="sr-only">Tags:</dt>
+        <dd class="flex flex-wrap gap-1">
+          <span
+            v-for="tag in tags"
+            :key="tag"
+            class="rounded border border-line px-1.5 py-0.5 text-accent"
           >
-            Created:
-          </dt>
-          <dd class="slds-item_detail slds-truncate" title="Created at">
-            <span class="date">
-              <time :datetime="pubDate?.toISOString()">{{
-                formatDate(pubDate)
-              }}</time>
-            </span>
-          </dd>
-        </template>
-        <template v-if="updatedDate">
-          <dt
-            class="slds-item_label slds-text-color_weak slds-truncate"
-            title="Updated"
-          >
-            Updated:
-          </dt>
-          <dd class="slds-item_detail slds-truncate" title="Updated at">
-            <span class="date">
-              <time :datetime="updatedDate?.toISOString()">{{
-                formatDate(updatedDate)
-              }}</time>
-            </span>
-          </dd>
-        </template>
-        <template v-if="tags">
-          <dt
-            class="slds-item_label slds-text-color_weak slds-truncate"
-            title="Tags"
-          >
-            Tags:
-          </dt>
-          <dd class="slds-item_detail slds-truncate" title="Tags">
-            <span
-              class="slds-listbox__option-text slds-listbox__option-text_entity"
-            >
-              <span v-for="tag in tags" :key="tag" class="slds-badge">
-                #{{ tag }}
-              </span>
-            </span>
-          </dd>
-        </template>
-      </dl>
-    </div>
+            #{{ tag }}
+          </span>
+        </dd>
+      </template>
+    </dl>
   </div>
 </template>
 
@@ -81,14 +60,3 @@ const { title, description, pubDate, updatedDate, tags } = defineProps({
   tags: Array,
 });
 </script>
-
-<style scoped>
-dt,
-dd {
-  font-size: 0.75rem;
-}
-
-.slds-badge {
-  padding: 0.1rem 0.4rem;
-}
-</style>

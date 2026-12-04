@@ -1,91 +1,77 @@
 ---
 interface Props {
   title: string;
+  file: string;
   description?: string;
   commentsEnabled?: boolean;
 }
 
-const { title, description, commentsEnabled = false } = Astro.props;
+const { title, file, description, commentsEnabled = false } = Astro.props;
 ---
 
-<article class="slds-card">
-  <header class="slds-page-header">
-    <div class="slds-page-header__row">
-      <div class="slds-page-header__col-title">
-        <div class="slds-media">
-          <div class="slds-media__figure">
-            <slot name="icon" />
-          </div>
-          <div class="slds-media__body">
-            <div class="slds-page-header__name">
-              <div class="slds-page-header__name-title">
-                <h1
-                  class="slds-page-header__title slds-text-heading_medium slds-m-bottom_small"
-                >
-                  {title}
-                </h1>
-              </div>
-            </div>
-            <h2
-              class="slds-text-heading_small slds-m-bottom_large slds-m-bottom_large"
-            >
-              {description}
-            </h2>
-          </div>
-        </div>
-      </div>
+<article
+  class="overflow-hidden border-y border-line bg-surface sm:rounded-lg sm:border-x sm:shadow-lg"
+>
+  <div
+    class="flex items-center gap-3 border-b border-line bg-page/60 px-4 py-2"
+    aria-hidden="true"
+  >
+    <span class="flex shrink-0 gap-1.5">
+      <span class="size-3 rounded-full bg-red-400"></span>
+      <span class="size-3 rounded-full bg-amber-400"></span>
+      <span class="size-3 rounded-full bg-green-400"></span>
+    </span>
+    <span class="truncate font-mono text-xs text-subtle">{file}</span>
+  </div>
+
+  <header class="flex items-start gap-3 border-b border-line p-4 sm:px-6">
+    <span class="mt-0.5 shrink-0 text-accent">
+      <slot name="icon" />
+    </span>
+    <div class="min-w-0">
+      <h1 class="text-xl font-bold text-strong">{title}</h1>
+      {description && <h2 class="mt-2 text-sm text-subtle">{description}</h2>}
     </div>
   </header>
 
-  <section class="slds-card__body slds-card__body_inner">
+  <section class="p-4 sm:p-6">
     <slot name="body" />
   </section>
 
-  <footer class="slds-card__footer">
-    {
-      commentsEnabled && (
-        <>
-          <button
-            class="slds-button slds-button_brand slds-m-bottom_medium"
-            onclick={`window.open('https://x.com/intent/post?text=${encodeURIComponent(
-              title + ' - ' + (description || '')
-            )}&url=' + encodeURIComponent(window.location.href), '_blank')`}
-          >
-            Share on X
-          </button>
+  {
+    commentsEnabled && (
+      <footer class="border-t border-line p-4 sm:px-6">
+        <button
+          type="button"
+          class="mb-4 rounded border border-accent px-4 py-2 font-mono text-sm text-accent transition hover:bg-accent hover:text-surface"
+          onclick={`window.open('https://x.com/intent/post?text=${encodeURIComponent(
+            title + ' - ' + (description || '')
+          )}&url=' + encodeURIComponent(window.location.href), '_blank')`}
+        >
+          Share on X
+        </button>
 
-          <div id="giscus_container">
-            <script
-              is:inline
-              src="https://giscus.app/client.js"
-              data-repo="alvhix/alvhix"
-              data-repo-id="R_kgDOGwcMcA"
-              data-category="Announcements"
-              data-category-id="DIC_kwDOGwcMcM4CZXkh"
-              data-mapping="pathname"
-              data-strict="1"
-              data-reactions-enabled="1"
-              data-emit-metadata="0"
-              data-input-position="bottom"
-              data-theme="light"
-              data-lang="en"
-              data-loading="lazy"
-              crossorigin="anonymous"
-              async
-            />
-          </div>
-        </>
-      )
-    }
-  </footer>
+        <div id="giscus_container">
+          <script
+            is:inline
+            src="https://giscus.app/client.js"
+            data-repo="alvhix/alvhix"
+            data-repo-id="R_kgDOGwcMcA"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOGwcMcM4CZXkh"
+            data-mapping="pathname"
+            data-strict="1"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="en"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async
+          />
+        </div>
+      </footer>
+    )
+  }
 </article>
-
-<style is:inline>
-  section.slds-card__body {
-    font-size: 120%;
-  }
-
-  p {
-    all: revert;
-  }
-</style>

@@ -1,18 +1,22 @@
 <template>
-  <span
-    v-for="tag in tags"
-    :key="tag"
-    :data-tag="tag"
-    :class="[
-      'slds-badge',
-      'slds-m-right_x-small',
-      'slds-m-bottom_xx-small',
-      { 'slds-badge_inverse': isActiveTag(tag) },
-    ]"
-    @click="toggleTag"
-  >
-    #{{ tag }}
-  </span>
+  <div class="flex flex-wrap gap-2">
+    <button
+      v-for="tag in tags"
+      :key="tag"
+      type="button"
+      :data-tag="tag"
+      :aria-pressed="isActiveTag(tag)"
+      class="rounded border px-2 py-0.5 font-mono text-xs transition"
+      :class="
+        isActiveTag(tag)
+          ? 'border-accent bg-accent text-surface'
+          : 'border-dashed border-line text-subtle hover:border-accent hover:text-accent'
+      "
+      @click="toggleTag"
+    >
+      #{{ tag }}
+    </button>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -66,18 +70,3 @@ const toggleActiveTag = (activeTag: string | undefined) => {
   }
 };
 </script>
-
-<style scoped>
-span.slds-badge {
-  cursor: pointer;
-  border: 1px dashed black;
-}
-
-span.slds-badge.slds-badge_inverse {
-  border: 1px dashed white;
-}
-
-.slds-badge + .slds-badge {
-  margin-left: 0;
-}
-</style>
