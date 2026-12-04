@@ -1,13 +1,14 @@
 ---
 import { type CollectionEntry } from 'astro:content';
-import { getCollection } from 'astro:content';
 import CardArticle from '@components/layout/body/CardArticle.astro';
 import FileText from '@lucide/astro/icons/file-text';
 import PostTile from '@components/common/PostTile.vue';
 import BaseLayout from '@layout/BaseLayout.astro';
+import { getAllPosts } from '@/utils/posts';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  // Drafts get no page
+  const posts = await getAllPosts();
   return posts.map((post: CollectionEntry<'blog'>) => ({
     params: { slug: post.slug },
     props: post,
