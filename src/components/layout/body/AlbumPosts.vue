@@ -1,12 +1,10 @@
 <template>
   <div>
-    <div class="tags">
-      <AlbumTags :tags="tags" @tag-selected="onTagSelected" />
-    </div>
+    <AlbumTags :tags="tags" @tag-selected="onTagSelected" />
 
-    <hr />
+    <hr class="my-4 border-line" />
 
-    <ul class="slds-grid slds-wrap">
+    <ul class="space-y-4">
       <AlbumPostCard v-for="post in visiblePosts" :key="post.id" :post="post" />
     </ul>
   </div>
@@ -16,10 +14,10 @@
 import { computed, ref } from 'vue';
 import AlbumTags from '@components/common/AlbumTags.vue';
 import AlbumPostCard from '@/components/common/AlbumPostCard.vue';
-import type { Post } from '@/types';
+import type { PostSummary } from '@/types';
 
 const props = defineProps<{
-  posts: Post[];
+  posts: PostSummary[];
 }>();
 const tags = computed(
   () => Array.from(new Set(props.posts.flatMap((p) => p.data.tags))) as string[]
@@ -38,9 +36,3 @@ function onTagSelected(tags: string[]) {
   activeTags.value = [...tags];
 }
 </script>
-
-<style scoped>
-.tags {
-  margin-bottom: 0.5rem;
-}
-</style>

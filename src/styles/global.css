@@ -1,12 +1,129 @@
-.main {
-  padding-top: 20px;
-  padding-bottom: 10px;
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme values. They switch with the .dark class on <html>. */
+:root {
+  --page: var(--color-zinc-100);
+  --surface: var(--color-white);
+  --line: var(--color-zinc-300);
+  --text: var(--color-zinc-800);
+  --subtle: var(--color-zinc-600);
+  --strong: var(--color-zinc-950);
+  --cyan: var(--color-cyan-700);
+  color-scheme: light;
 }
 
-img.hero-image {
-  border-radius: 5px;
+:root.dark {
+  --page: var(--color-zinc-950);
+  --surface: var(--color-zinc-900);
+  --line: var(--color-zinc-700);
+  --text: var(--color-zinc-300);
+  --subtle: var(--color-zinc-400);
+  --strong: var(--color-zinc-50);
+  --cyan: var(--color-cyan-400);
+  color-scheme: dark;
 }
 
-hr {
-  margin: 1rem 0;
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-subtle: var(--subtle);
+  --color-strong: var(--strong);
+  --color-accent: var(--cyan);
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-page font-sans text-text antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-mono;
+  }
+
+  /* Ligatures would turn == and <= in code into different symbols */
+  code,
+  pre {
+    font-variant-ligatures: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+}
+
+/* Typography plugin colors, mapped to the theme. */
+.prose {
+  --tw-prose-body: var(--text);
+  --tw-prose-headings: var(--strong);
+  --tw-prose-lead: var(--subtle);
+  --tw-prose-links: var(--cyan);
+  --tw-prose-bold: var(--strong);
+  --tw-prose-counters: var(--cyan);
+  --tw-prose-bullets: var(--cyan);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--text);
+  --tw-prose-quote-borders: var(--cyan);
+  --tw-prose-captions: var(--subtle);
+  --tw-prose-kbd: var(--strong);
+  --tw-prose-code: var(--strong);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+
+  overflow-wrap: break-word;
+}
+
+.prose :where(h1) {
+  font-size: 1.6em;
+}
+
+.prose :where(h2) {
+  font-size: 1.35em;
+}
+
+.prose :where(:not(pre) > code) {
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  padding: 0.1em 0.35em;
+}
+
+.prose :where(:not(pre) > code)::before,
+.prose :where(:not(pre) > code)::after {
+  content: none;
+}
+
+.prose :where(pre) {
+  border: 1px solid var(--line);
+}
+
+.prose :where(table) {
+  display: block;
+  overflow-x: auto;
+}
+
+/* Diagrams are drawn for light backgrounds. */
+.dark .prose img {
+  background-color: var(--color-zinc-100);
+  border-radius: 0.25rem;
+}
+
+/* Shiki dual theme */
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
 }

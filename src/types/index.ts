@@ -2,6 +2,17 @@ import type { CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blog'>;
 
+// What post lists need, without the full text
+export type PostSummary = Pick<Post, 'id' | 'slug' | 'data'>;
+
+export type SearchEntry = {
+  id: string;
+  slug: string;
+  title: string;
+  pubDate: string;
+  body: string;
+};
+
 // Serialized version for client-side hydration
 export type SerializedPost = {
   id: string;
@@ -18,21 +29,3 @@ export type SerializedPost = {
     draft?: boolean;
   };
 };
-
-export enum DeviceType {
-  MOBILE = 'mobile',
-  DESKTOP = 'desktop',
-}
-
-export enum IconType {
-  STANDARD = 'standard',
-  UTILITY = 'utility',
-}
-
-export enum IconSize {
-  XX_SMALL = 'xx-small',
-  X_SMALL = 'x-small',
-  SMALL = 'small',
-  MEDIUM = 'medium',
-  LARGE = 'large',
-}

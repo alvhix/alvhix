@@ -1,126 +1,87 @@
 <template>
-  <div :class="`slds-form-element device-type-${props.deviceType}`">
-    <div class="slds-form-element__control">
-      <div class="slds-combobox_container">
-        <div
-          class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click"
-          :class="{ 'slds-is-open': results.length }"
+  <div class="relative">
+    <Search
+      :size="16"
+      class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-subtle"
+    />
+    <input
+      type="text"
+      class="w-full rounded border border-line bg-page py-1.5 pr-9 pl-3 font-mono text-sm text-strong outline-none placeholder:text-subtle focus:border-accent"
+      placeholder="grep..."
+      aria-label="Search posts"
+      autocomplete="off"
+      @input="handleSearch"
+      @focusin="handleSearch"
+      @mousedown="closeSearch"
+      @blur="closeSearch"
+    />
+    <ul
+      v-if="results.length"
+      class="fixed inset-x-2 top-14 z-20 overflow-hidden rounded border border-line bg-surface shadow-xl md:absolute md:inset-x-auto md:top-full md:right-0 md:mt-1 md:w-80"
+    >
+      <li v-for="result in results" :key="result.id">
+        <a
+          :href="`/blog/${result.slug}/`"
+          class="flex gap-3 px-3 py-2 hover:bg-page focus:bg-page"
+          data-result-item
         >
-          <div
-            class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
-            role="none"
-          >
-            <input
-              type="text"
-              class="slds-input slds-combobox__input"
-              aria-autocomplete="list"
-              aria-controls="listbox-id-1"
-              aria-expanded="false"
-              aria-haspopup="listbox"
-              autocomplete="off"
-              role="combobox"
-              @input="handleSearch"
-              @focusin="handleSearch"
-              @mousedown="closeSearch"
-              @blur="closeSearch"
-            />
+          <FileText :size="16" class="mt-0.5 shrink-0 text-accent" />
+          <span class="min-w-0">
             <span
-              class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right"
+              class="block truncate text-sm text-strong"
+              :title="result.title"
             >
-              <SalesforceIcon
-                icon="search"
-                :type="IconType.UTILITY"
-                :size="IconSize.X_SMALL"
-                :colored="true"
-              />
+              {{ result.title }}
             </span>
-          </div>
-          <div
-            v-if="props.dropdownEnabled"
-            class="slds-dropdown slds-dropdown_length-with-icon-3 slds-dropdown_fluid"
-            role="listbox"
-            tabindex="0"
-            aria-busy="false"
-          >
-            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
-              <li
-                v-for="result in results"
-                :key="result.id"
-                role="presentation"
-                class="slds-listbox__item"
-              >
-                <a
-                  :href="`/blog/${result.slug}/`"
-                  class="slds-text-link_reset"
-                  data-result-item
-                >
-                  <div
-                    :id="result.id"
-                    class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
-                    role="option"
-                  >
-                    <span class="slds-media__figure slds-listbox__option-icon">
-                      <span class="slds-icon_container slds-icon-standard-post">
-                        <SalesforceIcon
-                          icon="post"
-                          :type="IconType.STANDARD"
-                          :size="IconSize.X_SMALL"
-                        />
-                      </span>
-                    </span>
-                    <span class="slds-media__body">
-                      <article class="slds-tile slds-truncate">
-                        <h3 class="slds-tile__title" :title="result.data.title">
-                          {{ result.data.title }}
-                        </h3>
-                        <span
-                          class="slds-listbox__option-meta slds-listbox__option-meta_entity"
-                        >
-                          {{ formatDate(result.data.pubDate) }}
-                        </span>
-                      </article>
-                    </span>
-                  </div>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
+            <span class="block font-mono text-xs text-subtle">
+              {{ formatDate(new Date(result.pubDate)) }}
+            </span>
+          </span>
+        </a>
+      </li>
+    </ul>
   </div>
 </template>
 
 <script setup lang="ts">
-import SalesforceIcon from './SalesforceIcon.vue';
 import Fuse from 'fuse.js';
-import { ref, onMounted } from 'vue';
-import { DeviceType, type Post, IconType, IconSize } from '@/types';
+import { FileText, Search } from '@lucide/vue';
+import { ref } from 'vue';
+import type { SearchEntry } from '@/types';
 import { formatDate } from '@/utils/formatDate';
-
-const props = defineProps<{
-  deviceType: DeviceType;
-  dropdownEnabled: boolean;
-  posts: Post[];
-}>();
 
 const maxNumberOfResults: number = 5;
 const fuseOptions: object = {
   minMatchCharLength: 2,
   threshold: 0.5,
-  keys: ['data.title', 'body'],
+  keys: ['title', 'body'],
 };
 
-const results = ref<Post[]>([]);
-let fuse: Fuse<Post>;
+const results = ref<SearchEntry[]>([]);
+let index: Promise<Fuse<SearchEntry>> | undefined;
 
-onMounted(() => {
-  fuse = new Fuse(props.posts, fuseOptions);
-});
+const fetchIndex = async () => {
+  const response = await fetch('/search.json');
+  if (!response.ok) throw new Error(`Search index: ${response.status}`);
+  return new Fuse<SearchEntry>(await response.json(), fuseOptions);
+};
 
-const handleSearch = (event: Event) => {
+// Downloaded on first use and then reused
+const loadIndex = () => {
+  index ??= fetchIndex().catch((error) => {
+    index = undefined; // Try again on the next keystroke
+    throw error;
+  });
+  return index;
+};
+
+const handleSearch = async (event: Event) => {
   const inputElement: HTMLInputElement = <HTMLInputElement>event.target;
-  results.value = query(inputElement.value);
+  const fuse = await loadIndex();
+
+  // The visitor may have left the input while the index was loading
+  if (document.activeElement !== inputElement) return;
+  results.value = query(fuse, inputElement.value);
 };
 
 const closeSearch = (event: Event) => {
@@ -134,20 +95,10 @@ const closeSearch = (event: Event) => {
   results.value = [];
 };
 
-const query = (searchPattern: string) => {
+const query = (fuse: Fuse<SearchEntry>, searchPattern: string) => {
   return fuse
     .search(searchPattern)
     .map((result) => result.item)
     .slice(0, maxNumberOfResults);
 };
 </script>
-
-<style scoped>
-.device-type-desktop {
-  min-width: 240px;
-}
-
-.device-type-mobile {
-  min-width: 100%;
-}
-</style>

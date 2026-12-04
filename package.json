@@ -15,9 +15,14 @@
     "@astrojs/rss": "^4.0.13",
     "@astrojs/sitemap": "^3.6.0",
     "@astrojs/vue": "^5.1.2",
-    "@salesforce-ux/design-system": "^2.28.1",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@lucide/astro": "^1.87.0",
+    "@lucide/vue": "^1.87.0",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
     "astro": "^5.15.3",
     "fuse.js": "^7.1.0",
+    "tailwindcss": "^4.3.5",
     "vue": "^3.5.22"
   },
   "devDependencies": {
@@ -29,8 +34,9 @@
     "globals": "^15.10.0",
     "husky": "^9.1.6",
     "lint-staged": "^15.2.10",
-    "prettier": "^3.3.3",
+    "prettier": "^3.10.2",
     "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^5.6.3",
     "typescript-eslint": "^8.8.1"
   },

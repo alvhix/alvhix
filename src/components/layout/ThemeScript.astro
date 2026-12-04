@@ -1,0 +1,70 @@
+---
+// Runs inline in <head> so the theme is applied before the first paint.
+---
+
+<script is:inline>
+  (() => {
+    if (window.__themeReady) return;
+    window.__themeReady = true;
+
+    const GISCUS_ORIGIN = 'https://giscus.app';
+    const systemLight = window.matchMedia('(prefers-color-scheme: light)');
+    const syncedFrames = new WeakSet();
+
+    const storedTheme = () => {
+      try {
+        return localStorage.getItem('theme');
+      } catch {
+        return null;
+      }
+    };
+
+    // Dark unless the visitor or their system asks for light
+    const currentTheme = () =>
+      storedTheme() ?? (systemLight.matches ? 'light' : 'dark');
+
+    const syncComments = () => {
+      const frame = document.querySelector('iframe.giscus-frame');
+      const dark = document.documentElement.classList.contains('dark');
+      const theme = dark ? 'transparent_dark' : 'light';
+      frame?.contentWindow?.postMessage(
+        { giscus: { setConfig: { theme } } },
+        GISCUS_ORIGIN
+      );
+    };
+
+    const applyTheme = (theme) => {
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      syncComments();
+    };
+
+    applyTheme(currentTheme());
+
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest?.('[data-theme-toggle]')) return;
+      const dark = document.documentElement.classList.contains('dark');
+      const next = dark ? 'light' : 'dark';
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // Storage can be blocked; the theme still changes for this page
+      }
+      applyTheme(next);
+    });
+
+    // View transitions replace the <html> attributes
+    document.addEventListener('astro:after-swap', () =>
+      applyTheme(currentTheme())
+    );
+    systemLight.addEventListener('change', () => applyTheme(currentTheme()));
+
+    // The first message from the comments iframe means it can receive config
+    window.addEventListener('message', (event) => {
+      if (event.origin !== GISCUS_ORIGIN) return;
+      const frame = document.querySelector('iframe.giscus-frame');
+      if (!frame || syncedFrames.has(frame)) return;
+      syncedFrames.add(frame);
+      syncComments();
+    });
+  })();
+</script>

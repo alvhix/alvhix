@@ -1,126 +1,80 @@
 ---
+import Menu from '@lucide/astro/icons/menu';
+import Moon from '@lucide/astro/icons/moon';
+import Sun from '@lucide/astro/icons/sun';
+import X from '@lucide/astro/icons/x';
 import SearchBar from '@components/common/SearchBar.vue';
 import HeaderLink from '@components/layout/header/HeaderLink.astro';
-import { DeviceType } from '@/types';
-import { getAllPosts } from '@/utils/posts';
 
-const posts = await getAllPosts();
+const links = [
+  { href: '/', title: 'Home', icon: 'home' },
+  { href: '/blog', title: 'Blog', icon: 'blog' },
+  { href: '/about', title: 'About', icon: 'about' },
+] as const;
 ---
 
-<header class="header">
-  <div class="slds-context-bar nav-bar">
-    <nav
-      class="slds-context-bar__primary slds-align_absolute-center"
-      role="navigation"
+<header class="border-b border-line bg-surface">
+  <div class="flex h-14 items-center gap-3 px-4 md:gap-6 md:px-[5%]">
+    <a
+      href="/"
+      class="shrink-0 font-mono font-bold text-strong"
+      aria-label="Alvhix home"
     >
-      <a href="/">
-        <div class="slds-global-header__logo">
-          <span class="slds-assistive-text">Salesforce</span>
-        </div>
-      </a>
-    </nav>
-    <nav class="slds-context-bar__secondary slds-show_medium" role="navigation">
-      <ul class="slds-grid">
-        <HeaderLink href="/" title="Home" icon="home" />
-        <HeaderLink href="/blog" title="Blog" icon="share_post" />
-        <HeaderLink href="/about" title="About" icon="user" />
+      <span class="text-accent">~/</span>alvhix<span
+        class="hidden text-subtle sm:inline">&nbsp;$</span
+      ><span class="text-accent motion-safe:animate-pulse">_</span>
+    </a>
+
+    <nav class="hidden h-full md:block" aria-label="Main">
+      <ul class="flex h-full">
+        {links.map((link) => <HeaderLink {...link} />)}
       </ul>
     </nav>
-    <nav
-      class="slds-context-bar__secondary slds-show_medium slds-align_absolute-center"
-      role="navigation"
+
+    <div class="ml-auto min-w-0 flex-1 md:max-w-64">
+      <SearchBar client:load />
+    </div>
+
+    <button
+      type="button"
+      data-theme-toggle
+      class="shrink-0 rounded border border-line p-2 text-subtle hover:border-accent hover:text-accent"
+      title="Toggle theme"
+      aria-label="Toggle theme"
     >
-      <SearchBar
-        client:load
-        deviceType={DeviceType.DESKTOP}
-        dropdownEnabled={true}
-        posts={posts}
-      />
-    </nav>
-    <nav
-      class="slds-context-bar__secondary slds-hide_medium slds-align_absolute-center"
-      role="navigation"
+      <Sun size={16} class="hidden dark:block" />
+      <Moon size={16} class="dark:hidden" />
+    </button>
+
+    <button
+      type="button"
+      data-menu-toggle
+      class="group shrink-0 rounded border border-line p-2 text-subtle hover:border-accent hover:text-accent md:hidden"
+      title="Menu"
+      aria-label="Menu"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
     >
-      <SearchBar
-        client:load
-        deviceType={DeviceType.MOBILE}
-        dropdownEnabled={true}
-        posts={posts}
-      />
-    </nav>
-    <nav
-      class="slds-context-bar__secondary slds-hide_medium slds-grid_align-end"
-      role="navigation"
-      transition:persist
-    >
-      <div
-        class="slds-context-bar__item slds-context-bar__dropdown-trigger slds-dropdown-trigger slds-dropdown-trigger_click slds-no-hover"
-      >
-        <div class="slds-context-bar__icon-action">
-          <button
-            data-mobile-trigger-menu-bar
-            class="slds-button slds-icon-waffle_container slds-context-bar__button"
-            title="Menu bar"
-          >
-            <span class="slds-icon-waffle">
-              <span class="slds-r1"></span>
-              <span class="slds-r2"></span>
-              <span class="slds-r3"></span>
-              <span class="slds-r4"></span>
-              <span class="slds-r5"></span>
-              <span class="slds-r6"></span>
-              <span class="slds-r7"></span>
-              <span class="slds-r8"></span>
-              <span class="slds-r9"></span>
-            </span>
-            <span class="slds-assistive-text">Open mobile menu</span>
-          </button>
-        </div>
-      </div>
-    </nav>
+      <Menu size={16} class="group-aria-expanded:hidden" />
+      <X size={16} class="hidden group-aria-expanded:block" />
+    </button>
   </div>
-  <div
-    data-mobile-menu-bar
-    class="slds-tabs-mobile__container slds-hide slds-hide_medium"
-  >
-    <ul class="slds-tabs-mobile">
-      <HeaderLink href="/" title="Home" icon="home" mobile={true} />
-      <HeaderLink href="/blog" title="Blog" icon="share_post" mobile={true} />
-      <HeaderLink href="/about" title="About" icon="user" mobile={true} />
+
+  <nav id="mobile-menu" class="border-t border-line md:hidden" hidden>
+    <ul>
+      {links.map((link) => <HeaderLink {...link} mobile />)}
     </ul>
-  </div>
+  </nav>
 </header>
 
 <script>
-  document
-    .querySelector('[data-mobile-trigger-menu-bar]')
-    ?.addEventListener('click', () => toggleMobileNavBar());
+  // Delegated, so it keeps working after view transitions replace the header
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest('[data-menu-toggle]');
+    const menu = document.getElementById('mobile-menu');
+    if (!button || !menu) return;
 
-  document.addEventListener('astro:after-swap', () => resetMobileNavBar());
-
-  const toggleMobileNavBar = () => {
-    const menuBar = document.querySelector('[data-mobile-menu-bar]');
-    menuBar?.classList.toggle('slds-hide');
-    menuBar?.classList.toggle('slds-show');
-  };
-
-  const resetMobileNavBar = () => {
-    const menuBar = document.querySelector('[data-mobile-menu-bar]');
-    menuBar?.classList.replace('slds-show', 'slds-hide');
-  };
+    menu.hidden = !menu.hidden;
+    button.setAttribute('aria-expanded', String(!menu.hidden));
+  });
 </script>
-
-<style>
-  .nav-bar {
-    height: 3.5rem;
-    padding: 0 5%;
-  }
-
-  .slds-global-header__logo {
-    width: 7.5rem;
-  }
-
-  .slds-tabs-mobile__container {
-    outline: 2px solid #1b96ff;
-  }
-</style>
