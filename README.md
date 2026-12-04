@@ -15,7 +15,7 @@ I'm a **Software Engineer** passionate about backend development, cloud technolo
 - 🔭 Currently working on **backend services**
 - 🌱 Learning **algorithms**, **data structures**, and **system design**
 - ✍️ Writing technical articles on my [blog](https://alvhix.com)
-- 💬 Ask me about **TypeScript**, **Node.js**, **NestJS**, or **Salesforce**
+- 💬 Ask me about **TypeScript**, **Node.js**, **NestJS**, or **system design**
 - ⚡ Fun fact: I love solving coding challenges and sharing my knowledge
 
 <br/>
@@ -30,7 +30,6 @@ I'm a **Software Engineer** passionate about backend development, cloud technolo
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Apex](https://img.shields.io/badge/Apex-00A1E0?style=for-the-badge&logo=salesforce&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 
 ### Backend & Frameworks
@@ -52,7 +51,6 @@ I'm a **Software Engineer** passionate about backend development, cloud technolo
 
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)
-![Salesforce](https://img.shields.io/badge/Salesforce-00A1E0?style=for-the-badge&logo=salesforce&logoColor=white)
 
 </div>
 
