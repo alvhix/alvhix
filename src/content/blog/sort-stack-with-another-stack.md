@@ -4,7 +4,6 @@ description: 'Sort a stack in ascending order using only one additional stack.'
 pubDate: 'Nov 09 2025'
 updatedDate: 'Nov 09 2025'
 heroImage: '/images/sort-stack-with-another-stack/sort-stack-with-another-stack.drawio.png'
-cardImage: '/images/sort-stack-with-another-stack/sort-stack-with-another-stack.card.png'
 draft: false
 tags:
   - 'algorithms'

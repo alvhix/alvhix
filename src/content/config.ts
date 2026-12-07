@@ -8,7 +8,6 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     heroImage: z.string().optional(),
-    cardImage: z.string().optional(),
     draft: z.boolean(),
     tags: z.array(z.string()),
   }),
