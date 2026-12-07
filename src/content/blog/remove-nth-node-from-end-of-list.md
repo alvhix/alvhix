@@ -4,6 +4,7 @@ description: 'A classic linked list problem that can be resolved with the two-po
 pubDate: 'Oct 07 2025'
 updatedDate: 'Oct 07 2025'
 heroImage: '/images/remove-nth-node-from-end-of-linked-list/remove-nth-node-from-end-of-list.drawio.png'
+cardImage: '/images/remove-nth-node-from-end-of-linked-list/remove-nth-node-from-end-of-list.card.png'
 draft: false
 tags:
   - 'algorithms'

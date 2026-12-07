@@ -4,6 +4,7 @@ description: 'Calculate the number of islands in a 2D grid using Breadth-First S
 pubDate: 'Nov 04 2025'
 updatedDate: 'Nov 04 2025'
 heroImage: '/images/number-of-islands/number-of-islands.drawio.png'
+cardImage: '/images/number-of-islands/number-of-islands.card.png'
 draft: false
 tags:
   - 'algorithms'

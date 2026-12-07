@@ -4,6 +4,7 @@ description: 'Reverse a linked list with the two-pointer technique iteratively.'
 pubDate: 'Oct 11 2025'
 updatedDate: 'Oct 11 2025'
 heroImage: '/images/reverse-linked-list/reverse-linked-list.drawio.png'
+cardImage: '/images/reverse-linked-list/reverse-linked-list.card.png'
 draft: false
 tags:
   - 'algorithms'

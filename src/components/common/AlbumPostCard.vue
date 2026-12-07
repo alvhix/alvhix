@@ -5,8 +5,8 @@
       class="block rounded-lg border border-line p-3 transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg"
     >
       <img
-        :src="post.data.heroImage"
-        class="block w-full rounded object-cover object-center"
+        :src="post.data.cardImage || post.data.heroImage"
+        class="block aspect-video w-full rounded object-cover object-center"
         :alt="post.slug"
       />
       <hr class="my-3 border-line" />

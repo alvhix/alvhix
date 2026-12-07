@@ -25,6 +25,7 @@ export type SerializedPost = {
     pubDate: string;
     updatedDate?: string;
     heroImage?: string;
+    cardImage?: string;
     tags: string[];
     draft?: boolean;
   };
