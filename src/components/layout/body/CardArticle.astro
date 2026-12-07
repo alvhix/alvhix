@@ -44,11 +44,10 @@ const { title, file, description, commentsEnabled = false } = Astro.props;
         <button
           type="button"
           class="mb-4 rounded border border-accent px-4 py-2 font-mono text-sm text-accent transition hover:bg-accent hover:text-surface"
-          onclick={`window.open('https://x.com/intent/post?text=${encodeURIComponent(
-            title + ' - ' + (description || '')
-          )}&url=' + encodeURIComponent(window.location.href), '_blank')`}
+          data-share-text={[title, description, ''].join('\n\n')}
+          onclick="window.open('https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(this.dataset.shareText + window.location.href), '_blank')"
         >
-          Share on X
+          Share on LinkedIn
         </button>
 
         <div id="giscus_container">

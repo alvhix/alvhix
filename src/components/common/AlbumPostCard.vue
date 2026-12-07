@@ -6,7 +6,7 @@
     >
       <img
         :src="post.data.heroImage"
-        class="block w-full rounded object-cover object-center"
+        class="block aspect-video w-full rounded object-cover object-center"
         :alt="post.slug"
       />
       <hr class="my-3 border-line" />
